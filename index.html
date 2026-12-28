@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f5ff">
+  <title>Typing Speed Arena · Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <!-- Shared line icons keep the interface consistent without an icon library. -->
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 3h8v7a4 4 0 0 1-8 0V3ZM8 5H4v2a4 4 0 0 0 4 4m8-6h4v2a4 4 0 0 1-4 4m-4 3v5m-4 2h8m-7-2h6"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20h16M7 16v-5m5 5V5m5 11V8"/></symbol>
+    <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="m8 14-2 7 6-3 6 3-2-7"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><path d="m9 4 1-2h4l1 2 2 1 2-.5 2 3-1.5 2v3L21 15l-2 3-2-.5-2 1-1 2h-4l-1-2-2-1-2 .5-2-3 1.5-2.5v-3L3 7.5l2-3L7 5Z"/><circle cx="12" cy="11.5" r="3"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="m13 2-9 12h7l-1 8 10-13h-7l1-7Z"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="m8 12 3 3 5-6"/></symbol>
+    <symbol id="i-keyboard" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M6 9h.1M10 9h.1M14 9h.1M18 9h.1M6 12h.1M10 12h.1M14 12h.1M18 12h.1M8 15h8"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7Z"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+  </svg>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" id="brand-home" href="#dashboard" aria-label="Typing Speed Arena home">
+        <span class="brand-mark"><svg class="icon"><use href="#i-bolt"/></svg></span>
+        <span class="brand-name">Typing Speed<span>Arena</span></span>
+      </a>
+      <div class="nav-caption">WORKSPACE</div>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-link active" href="#dashboard" aria-current="location"><svg class="icon"><use href="#i-grid"/></svg>Dashboard</a>
+        <a class="nav-link" href="#leaderboard"><svg class="icon"><use href="#i-trophy"/></svg>Personal bests</a>
+        <a class="nav-link" href="#progress"><svg class="icon"><use href="#i-chart"/></svg>Statistics</a>
+        <a class="nav-link" href="#history"><svg class="icon"><use href="#i-clock"/></svg>Test history</a>
+        <a class="nav-link" href="#achievements"><svg class="icon"><use href="#i-award"/></svg>Achievements</a>
+      </nav>
+      <div class="nav-caption secondary-caption">GENERAL</div>
+      <nav class="main-nav" aria-label="General navigation">
+        <a class="nav-link" href="#difficulty"><svg class="icon"><use href="#i-settings"/></svg>Settings</a>
+        <a class="nav-link" href="#about"><svg class="icon"><use href="#i-info"/></svg>About</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <span class="mini-avatar"><svg class="icon"><use href="#i-chart"/></svg></span>
+        <span><strong>Local profile</strong><small>This browser</small></span>
+      </div>
+    </aside>
+    <main class="main-content" id="dashboard">
+      <div class="topbar">
+        <button class="menu-button" id="menu-button" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="sidebar"><svg class="icon"><use href="#i-menu"/></svg></button>
+        <div class="breadcrumb"><span>Workspace</span><span class="crumb-divider">/</span><strong>Dashboard</strong></div>
+        <span class="preview-pill"><span class="status-dot"></span> Practice session</span>
+      </div>
+      <div class="content">
+        <header class="page-heading">
+          <div><p class="eyebrow">YOUR WORKSPACE</p><h1>Typing dashboard</h1><p class="subtitle">Track your performance and build your typing skills.</p></div>
+          <a class="primary-button" href="#typing-test" id="focus-test"><svg class="icon"><use href="#i-play"/></svg>Start test</a>
+        </header>
+
+        <section class="stats-grid" aria-label="Typing statistics">
+          <article class="stat-card"><span class="stat-icon purple"><svg class="icon"><use href="#i-bolt"/></svg></span><div class="stat-body"><p>Typing speed</p><div class="stat-value"><b id="live-wpm">0</b> <span>WPM</span></div><small>Current speed</small></div></article>
+          <article class="stat-card"><span class="stat-icon green"><svg class="icon"><use href="#i-target"/></svg></span><div class="stat-body"><p>Accuracy</p><div class="stat-value"><b id="live-accuracy">--</b><span class="percent" id="accuracy-unit" hidden>%</span></div><small>Current accuracy</small></div></article>
+          <article class="stat-card"><span class="stat-icon blue"><svg class="icon"><use href="#i-clock"/></svg></span><div class="stat-body"><p>Time remaining</p><div class="stat-value" id="preview-time">01:00</div><small>Selected duration</small></div></article>
+          <article class="stat-card"><span class="stat-icon orange"><svg class="icon"><use href="#i-check"/></svg></span><div class="stat-body"><p>Tests completed</p><div class="stat-value" id="completed-tests">0</div><small>Saved tests</small></div></article>
+        </section>
+
+        <section class="panel test-panel" id="typing-test" aria-labelledby="test-title">
+          <div class="section-heading">
+            <div class="heading-with-icon"><span class="section-icon"><svg class="icon"><use href="#i-keyboard"/></svg></span><div><h2 id="test-title">Typing test</h2><p>Type the passage to begin</p></div></div>
+            <span class="subtle-badge" id="test-status">Ready</span>
+          </div>
+          <div class="test-options" id="test-options">
+            <label>Difficulty <span class="select-wrap"><select id="difficulty"><option value="easy">Easy</option><option value="medium" selected>Medium</option><option value="hard">Hard</option></select><svg class="icon"><use href="#i-chevron"/></svg></span></label>
+            <label>Duration <span class="select-wrap"><select id="duration"><option value="15">15 seconds</option><option value="30">30 seconds</option><option value="60" selected>60 seconds</option></select><svg class="icon"><use href="#i-chevron"/></svg></span></label>
+          </div>
+          <div class="passage" id="passage" aria-label="Typing passage"></div>
+          <div class="progress-label"><span>Passage progress</span><strong id="progress-value">0%</strong></div>
+          <div class="track" id="test-progress" role="progressbar" aria-label="Passage progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
+          <div class="results-box" id="test-results" hidden>
+            <div class="result-heading">
+              <span class="result-icon"><svg class="icon" aria-hidden="true"><use href="#i-trophy"/></svg></span>
+              <div><p class="eyebrow">PERFORMANCE SUMMARY</p><h3 id="result-title">Test complete</h3></div>
+            </div>
+            <p id="result-summary" role="status"></p>
+            <dl class="result-metrics" id="result-metrics">
+              <div><dt>Final WPM</dt><dd id="result-wpm">0</dd></div>
+              <div><dt>Accuracy</dt><dd id="result-accuracy">0%</dd></div>
+              <div><dt>Correct</dt><dd id="result-correct">0</dd></div>
+              <div><dt>Incorrect</dt><dd id="result-incorrect">0</dd></div>
+              <div><dt>Time taken</dt><dd id="result-time">0s</dd></div>
+              <div><dt>Personal best</dt><dd id="result-best">0 WPM</dd></div>
+            </dl>
+            <p id="result-help"></p>
+          </div>
+          <label class="input-label" for="typing-input">Your typing</label>
+          <textarea id="typing-input" rows="2" placeholder="Start typing here…" aria-describedby="test-hint" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off"></textarea>
+          <div class="test-actions">
+            <p id="test-hint">The timer starts with your first character.</p>
+            <button class="secondary-button" id="restart-test" type="button">Restart test</button>
+          </div>
+        </section>
+
+        <div class="lower-grid">
+          <section class="panel progress-panel" id="progress" aria-labelledby="progress-title">
+            <div class="compact-heading"><div><p class="eyebrow">PERFORMANCE</p><h2 id="progress-title">Progress overview</h2></div><span class="subtle-badge">Recent tests</span></div>
+            <div class="chart-summary"><strong><span id="average-wpm" class="summary-number">0</span> <span>WPM</span></strong><small>Average speed</small></div>
+            <p class="empty-state" id="chart-empty">Complete a test to see your speed trend.</p>
+            <div class="chart" id="speed-chart" hidden>
+              <div class="bars" id="chart-bars"></div>
+            </div>
+          </section>
+          <section class="panel leaderboard-panel" id="leaderboard" aria-labelledby="leaderboard-title">
+            <div class="compact-heading"><div><p class="eyebrow">YOUR RECORDS</p><h2 id="leaderboard-title">Personal bests</h2></div><span class="subtle-badge">Top 3</span></div>
+            <div class="chart-summary"><strong><span id="best-wpm" class="summary-number">0</span> <span>WPM</span></strong><small>Personal best</small></div>
+            <p class="empty-state" id="ranking-empty">Your fastest completed tests will appear here.</p>
+            <div class="ranking-list" id="ranking-list"></div>
+          </section>
+        </div>
+        <section class="panel history-panel" id="history" aria-labelledby="history-title">
+          <div class="compact-heading"><div><p class="eyebrow">YOUR RECORDS</p><h2 id="history-title">Recent test history</h2></div><span class="subtle-badge">Latest 10</span></div>
+          <p class="empty-state" id="history-empty">No completed tests yet. Your results will appear here after your first test.</p>
+          <div class="table-scroll" id="history-table-wrap" hidden>
+            <table class="history-table">
+              <thead><tr><th scope="col">Date</th><th scope="col">Difficulty</th><th scope="col">WPM</th><th scope="col">Accuracy</th><th scope="col">Correct</th><th scope="col">Incorrect</th><th scope="col">Time</th></tr></thead>
+              <tbody id="history-rows"></tbody>
+            </table>
+          </div>
+        </section>
+        <p class="preview-note" id="storage-note" role="status">Results are saved in this browser on this device.</p>
+      </div>
+    </main>
+  </div>
+  <dialog id="preview-dialog" aria-labelledby="dialog-title"><div class="dialog-content"><h2 id="dialog-title"></h2><p id="dialog-description"></p><button class="primary-button" id="close-dialog" type="button">Close</button></div></dialog>
+</body>
+</html>
