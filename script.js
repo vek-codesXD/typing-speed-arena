@@ -515,4 +515,8 @@ if (typeof module !== "undefined" && module.exports) {
     RESULTS_KEY, makeResult, loadResults, saveResults, summarizeResults, achievementSummary, formatResultTime
   };
 }
-if (typeof document !== "undefined") initializeDashboard();
+// The V1 game uses its own interface. Keep the original dashboard available
+// to older pages that still use this script.
+if (typeof document !== "undefined" && !document.documentElement?.hasAttribute("data-arena-v1")) {
+  initializeDashboard();
+}
