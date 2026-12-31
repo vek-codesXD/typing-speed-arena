@@ -38,7 +38,7 @@ function worker() {
     skipWaiting: () => { self.skipped = true; },
     addEventListener: (name, callback) => { listeners[name] = callback; }
   };
-  const caches = { open: async () => cache, keys: async () => ["typing-arena-old", "typing-arena-v1.0.0", "other-app"],
+  const caches = { open: async () => cache, keys: async () => ["typing-arena-old", "typing-arena-v1.0.1", "other-app"],
     delete: async (key) => removed.push(key) };
   vm.runInNewContext(read("sw.js"), { self, caches, URL, Response, fetch: async () => { throw new Error("offline"); } });
   return { listeners, entries, removed, self };

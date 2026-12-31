@@ -69,7 +69,7 @@
 .replay-input { margin-top: 12px; color: var(--purple); overflow-wrap: anywhere; }
 .arena-footer { color: var(--muted); font-size: 11px; text-align: center; padding: 18px 0 0; }
 #modal-body { white-space: pre-line; }
-.arena-v1[data-theme="dark"] { --background: #171421; --surface: #252032; --text: #f2ecff;
+:root[data-theme="dark"] { color-scheme: dark; --background: #171421; --surface: #252032; --text: #f2ecff;
   --muted: #b7adc9; --border: #3e3451; --purple: #a78aff; --purple-dark: #d1bfff;
   --lavender: #35264f; --shadow: 0 3px 12px #0003; color: var(--text); background: var(--background); }
 [data-theme="dark"] .hero, [data-theme="dark"] .result-hero,
@@ -81,6 +81,7 @@
 [data-theme="dark"] .stat-icon, [data-theme="dark"] .subtle-badge { background: var(--lavender); color: var(--purple); }
 [data-theme="dark"] .game-panel .correct { background: #49306c; color: #e1d1ff; }
 [data-theme="dark"] .game-panel .incorrect { background: #5b2636; color: #ffbecb; }
+:root[data-theme="dark"] .game-panel .current { background: #49306c; }
 [data-theme="dark"] .result-metrics > div { background: var(--surface); border-color: var(--border); }
 [data-theme="dark"] .result-metrics > div:first-child { background: #7040e8; }
 @media (max-width: 1050px) {

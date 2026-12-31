@@ -1,5 +1,5 @@
 /* Bump the cache version whenever a release changes any game asset. */
-const CACHE = "typing-arena-v1.0.0";
+const CACHE = "typing-arena-v1.0.1";
 const PREFIX = "typing-arena-";
 const ASSETS = [
   "./", "./index.html", "./style.css", "./arena.css", "./script.js",

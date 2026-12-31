@@ -492,7 +492,14 @@
   for (const key of ["filter-mode", "filter-difficulty"]) $(key).onchange = renderChart;
   for (const key of ["compare-a", "compare-b"]) $(key).onchange = compare;
 
-  function applyTheme() { document.body.dataset.theme = data.settings.theme; }
+  function applyTheme() { document.documentElement.dataset.theme = data.settings.theme; }
+  $("theme").onchange = () => {
+    const theme = $("theme").value;
+    if (!["light", "dark"].includes(theme)) return;
+    data.settings.theme = theme;
+    applyTheme();
+    if (!save()) notice("Theme applied for this session only. Browser storage is unavailable.");
+  };
   function renderSettings() {
     $("nickname").value = data.profile.nickname;
     $("theme").value = data.settings.theme;
